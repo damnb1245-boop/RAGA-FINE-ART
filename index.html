@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalolsavam · Live Scoreboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#151c31;--panel2:#1b2440;--line:#2b3555;--text:#f5f7ff;--muted:#aab4d0;--gold:#f5c451;--purple:#9b8cff;--green:#47d7a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2450 0,#0b1020 52%);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#ffcf65,#a66aff);display:grid;place-items:center;font-size:25px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;font-size:11px}.title{font-size:clamp(25px,5vw,42px);font-weight:900;letter-spacing:-.04em;margin:2px 0}.subtitle{color:var(--muted)}button{border:1px solid var(--line);background:#222c4b;color:white;border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.15)}.live{display:inline-flex;align-items:center;gap:7px;color:#a4ffd9;background:#123c32;border:1px solid #23634f;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:#46e6a7;box-shadow:0 0 10px #46e6a7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat,.card{background:linear-gradient(145deg,#171f37,#12182b);border:1px solid var(--line);border-radius:18px;padding:17px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{font-size:26px;display:block;margin-top:4px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:25px 0 12px}.sectionhead h2{margin:0;font-size:21px}.sectionhead small{color:var(--muted)}.table{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#11182b}.row{display:grid;grid-template-columns:65px 1fr 100px;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid #252e49}.row:last-child{border-bottom:0}.thead{background:#1a2340;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.rank{font-weight:900;color:var(--muted)}.rank.medal{font-size:22px}.college{font-weight:800}.points{text-align:right;font-size:20px;font-weight:900;color:var(--gold)}.subpoints{font-size:11px;color:var(--muted);font-weight:500}.empty{padding:28px;text-align:center;color:var(--muted)}.eventgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.event{display:flex;justify-content:space-between;gap:12px;align-items:center}.event b{display:block}.event small{color:var(--muted)}.event .score{color:var(--gold);font-weight:900}.admin{margin-top:26px}.adminpanel{display:none;margin-top:12px}.adminpanel.open{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,select{width:100%;background:#0d1426;color:white;border:1px solid #34405f;border-radius:10px;padding:11px;font:inherit}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.field{margin-bottom:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{color:var(--muted);font-size:12px;margin-top:12px}.footer{text-align:center;color:#7783a5;font-size:12px;margin-top:30px}
+@media(max-width:600px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.row{grid-template-columns:42px 1fr 75px;padding:13px 12px}.eventgrid,.formgrid{grid-template-columns:1fr}.thead{font-size:10px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">🏆</div><div><div class="eyebrow">CAMPUS ARTS FESTIVAL</div><div class="title" id="festTitle">KALOLSAVAM 2026</div><div class="subtitle">The stage is yours. The scores are live.</div></div></div><div class="live"><span class="dot"></span> LIVE · <span id="updated">refreshing</span></div></header>
+<div class="stats"><div class="stat"><div class="label">PARTICIPATING COLLEGES</div><strong id="collegeCount">4</strong></div><div class="stat"><div class="label">EVENTS COMPLETED</div><strong id="eventCount">8</strong></div><div class="stat"><div class="label">LEADING POINTS</div><strong id="leaderPoints">245</strong></div></div>
+<div class="sectionhead"><div><div class="eyebrow">OVERALL STANDINGS</div><h2>Leaderboard</h2></div><small>Auto-refresh: 5 sec</small></div>
+<div class="table"><div class="row thead"><div>Rank</div><div>College</div><div style="text-align:right">Points</div></div><div id="leaderboard"></div></div>
+<div class="sectionhead"><div><div class="eyebrow">LATEST RESULTS</div><h2>Event highlights</h2></div><small>Recent podium</small></div><div class="eventgrid" id="events"></div>
+<section class="admin"><div class="sectionhead"><div><div class="eyebrow">ORGANIZER TOOLS</div><h2>Admin dashboard</h2></div><button id="toggleAdmin">🔒 Open Admin</button></div><div class="card adminpanel" id="adminPanel"><p class="subtitle">Demo admin panel. Enter a college and points; leaderboard sorts automatically.</p><div class="formgrid"><div class="field"><label>College name</label><input id="collegeName" placeholder="e.g. Crescent College"></div><div class="field"><label>Total points</label><input id="collegePoints" type="number" min="0" placeholder="e.g. 125"></div></div><div class="actions"><button id="saveCollege">Add / Update college score</button><button id="reset">Reset demo data</button></div><div class="notice">Demo stores changes in this browser only. For a true shared live scoreboard across phones, connect a hosted database and protected organizer login (Firebase/Supabase).</div></div></section>
+<div class="footer">Made for the rhythm, colour & spirit of Kalolsavam ✨</div>
+</main>
+<script>
+const seed=[{name:"College A",points:245},{name:"College B",points:220},{name:"College C",points:198},{name:"College D",points:176}];
+const seedEvents=[{name:"Mohiniyattam",college:"College A",award:"🥇 First",points:10},{name:"Group Song",college:"College B",award:"🥇 First",points:10},{name:"Mimicry",college:"College C",award:"🥇 First",points:8},{name:"Essay Writing",college:"College A",award:"🥇 First",points:5}];
+let data=JSON.parse(localStorage.getItem("kalolsavamDemo")||"null")||seed;
+function save(){localStorage.setItem("kalolsavamDemo",JSON.stringify(data));render()}
+function render(){let sorted=[...data].sort((a,b)=>b.points-a.points);document.getElementById("collegeCount").textContent=data.length;document.getElementById("leaderPoints").textContent=sorted[0]?.points||0;document.getElementById("eventCount").textContent=8;document.getElementById("updated").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+document.getElementById("leaderboard").innerHTML=sorted.map((c,i)=>`<div class="row"><div class="rank ${i<3?'medal':''}">${['🥇','🥈','🥉'][i]||String(i+1).padStart(2,'0')}</div><div class="college">${esc(c.name)}</div><div class="points">${c.points}<div class="subpoints">POINTS</div></div></div>`).join("");
+document.getElementById("events").innerHTML=seedEvents.map(e=>`<div class="card event"><div><b>${e.name}</b><small>${e.college} · ${e.award}</small></div><div class="score">+${e.points}</div></div>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const ADMIN_PASSWORD = "RAGA@8089!";
+let adminUnlocked = false;
+document.getElementById("toggleAdmin").onclick=()=>{
+  let p=document.getElementById("adminPanel");
+  if (adminUnlocked) {
+    p.classList.remove("open"); adminUnlocked=false;
+    document.getElementById("toggleAdmin").textContent="🔒 Open Admin";
+    return;
+  }
+  const entered=prompt("Admin password:");
+  if (entered === ADMIN_PASSWORD) {
+    adminUnlocked=true; p.classList.add("open");
+    document.getElementById("toggleAdmin").textContent="🔓 Close Admin";
+  } else if (entered !== null) alert("Incorrect password.");
+};
+document.getElementById("saveCollege").onclick=()=>{let name=document.getElementById("collegeName").value.trim(),points=Number(document.getElementById("collegePoints").value);if(!name||!Number.isFinite(points)||points<0){alert("Enter a college name and valid points.");return}let found=data.find(c=>c.name.toLowerCase()===name.toLowerCase());if(found)found.points=points;else data.push({name,points});save();document.getElementById("collegeName").value="";document.getElementById("collegePoints").value=""};
+document.getElementById("reset").onclick=()=>{if(confirm("Reset to sample colleges?")){data=seed.map(x=>({...x}));save()}};
+render();setInterval(render,5000);
+</script></body></html>
